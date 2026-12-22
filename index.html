@@ -1,40 +1,76 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CARD GAME - ホーム</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>カードアリーナ v2</title>
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="home-screen">
-    <!-- 背景で浮遊するカード演出用 -->
-    <div class="floating-cards" id="floating-cards"></div>
-
-    <!-- 左上・右上のステータスバー -->
-    <header class="top-bar">
-      <div class="status-badge">💰 コイン: <span id="coin">1,000</span></div>
-      <button class="icon-btn" id="btn-settings">🔊 音: ON</button>
+  <main class="app">
+    <header class="topbar">
+      <h1>カードアリーナ</h1>
+      <div class="room-controls">
+        <button id="create-room-btn" type="button">部屋URLを作る</button>
+        <button id="cpu-battle-btn" type="button" class="accent">CPU戦を開始</button>
+        <button id="copy-url-btn" type="button" disabled>URLコピー</button>
+      </div>
     </header>
 
-    <!-- 中央のタイトルとメインボタン -->
-    <main class="center-area">
-      <h1 class="game-title">CARD ARENA</h1>
-      <p class="subtitle">運命の一枚を引け</p>
+    <section id="lobby-panel" class="panel">
+      <p id="room-status">ルーム未作成です。CPU戦をすぐ遊ぶか、部屋URLを発行してください。</p>
+      <p class="hint">※ 守護獣カードはデッキに最大1枚。使うとランダムな技が発動します。</p>
+    </section>
 
-      <div class="menu-buttons">
-        <button class="btn-primary" id="btn-play">▶ ゲームスタート</button>
-        <button class="btn-secondary" id="btn-deck">🃏 デッキ編成 / 図鑑</button>
-        <button class="btn-secondary" id="btn-rules">📖 ルール確認</button>
+    <section id="battle-panel" class="panel hidden">
+      <div class="arena">
+        <div class="fighter" id="enemy-box">
+          <div class="fighter-head">
+            <span id="enemy-name">CPU</span>
+            <span id="enemy-mana">MP 0/5</span>
+          </div>
+          <div class="hp-row">
+            <strong id="enemy-hp">30 / 30</strong>
+            <span class="shield" id="enemy-shield">盾 0</span>
+          </div>
+          <div class="effects" id="enemy-effects"></div>
+        </div>
+
+        <div class="center-info">
+          <div id="turn-badge">ターン 1</div>
+          <div id="phase-text">待機中</div>
+          <button id="end-turn-btn" type="button" class="accent">ターン終了</button>
+          <button id="rematch-btn" type="button" class="hidden">再戦する</button>
+        </div>
+
+        <div class="fighter" id="player-box">
+          <div class="fighter-head">
+            <span id="player-name">あなた</span>
+            <span id="player-mana">MP 1/5</span>
+          </div>
+          <div class="hp-row">
+            <strong id="player-hp">30 / 30</strong>
+            <span class="shield" id="player-shield">盾 0</span>
+          </div>
+          <div class="effects" id="player-effects"></div>
+        </div>
       </div>
-    </main>
 
-    <!-- 下部のバージョン表記 -->
-    <footer class="bottom-bar">
-      <span>Ver 0.1</span>
-    </footer>
-  </div>
+      <section class="hand-section">
+        <div class="hand-head">
+          <h2>手札</h2>
+          <span id="deck-count">山札: 0 / 守護獣枠: 1</span>
+        </div>
+        <div id="hand-list" class="hand-list"></div>
+      </section>
 
-  <script src="script.js"></script>
+      <section class="log-section">
+        <h2>バトルログ</h2>
+        <ul id="battle-log" class="battle-log"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
 </body>
 </html>
