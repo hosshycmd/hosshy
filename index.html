@@ -3,82 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HOSSHY CASINO — BJ / Roulette / Hold'em / Hi-Lo</title>
+  <title>HOSSHY CASINO VIP</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <span>HOSSHY CASINO</span>
-      <span class="muted" id="roomStatusBadge">CPU / VIP01</span>
+      <span class="badge-room" id="roomStatusBadge">CPU / VIP01</span>
     </div>
     <nav class="game-tabs" id="gameTabs">
-      <button data-game="bj" class="active">Blackjack</button>
-      <button data-game="roulette">Roulette</button>
-      <button data-game="holdem">Texas Hold'em</button>
-      <button data-game="hilo">Hi-Lo</button>
+      <button data-game="bj" class="active" type="button">Blackjack</button>
+      <button data-game="roulette" type="button">Roulette</button>
+      <button data-game="holdem" type="button">Hold'em</button>
+      <button data-game="hilo" type="button">Hi-Lo</button>
     </nav>
     <div class="wallet-bar">
-      <span class="pill">財布: <strong id="bankrollView">0</strong></span>
-      <span class="pill">卓チップ: <strong id="tableChipsView">0</strong></span>
-      <button id="buyInBtn" type="button">卓へ+500</button>
-      <button id="cashOutBtn" type="button">財布へ精算</button>
-      <button id="rescueBtn" type="button">救済+1000</button>
-      <button id="muteBtn" type="button">SFX: ON</button>
+      <span class="pill">財布 <strong id="bankrollView">0</strong></span>
+      <span class="pill">卓 <strong id="tableChipsView">0</strong></span>
+      <button id="buyInBtn" type="button">+500</button>
+      <button id="cashOutBtn" type="button">精算</button>
+      <button id="rescueBtn" type="button">救済</button>
+      <button id="dailyBtn" class="gold" type="button">日次+500</button>
+      <button id="muteBtn" type="button">SFX:ON</button>
     </div>
   </header>
 
   <main>
-    <!-- ロビー・招待・同期 -->
-    <section class="panel">
-      <div class="grid-2">
+    <!-- 積み要素バー -->
+    <section class="panel progress-strip">
+      <span>ランク <strong id="rankView">BRONZE</strong></span>
+      <span>称号 <strong id="titleBadge">見習い客</strong></span>
+      <span>連勝 <strong id="streakView">0</strong></span>
+      <span>勝率 <strong id="winRateView">0%</strong></span>
+      <span>最高配当 <strong id="bestWinView">0</strong></span>
+      <span id="titlesView" class="muted">実績: なし</span>
+    </section>
+
+    <!-- 折りたたみロビー＆運営パネル -->
+    <details class="panel room-drawer">
+      <summary>卓・招待・RTDB・運営設定（タップで開閉）</summary>
+      <div class="grid-2" style="margin-top:12px;">
         <div class="row">
           <div class="avatar" id="myAvatarBox"></div>
-          <div>
-            <div class="row">
-              <input id="nameInput" maxlength="12" style="width:130px;" />
-              <select id="avatarKeySelect">
-                <option value="owl_01">OWL (IMG/CSS)</option>
-                <option value="fox_02">FOX (IMG/CSS)</option>
-                <option value="wolf_03">WOLF (IMG/CSS)</option>
-                <option value="emb_gold">GOLD EMBLEM</option>
-              </select>
-            </div>
-            <div class="muted" style="margin-top:4px;">
-              Round: <span id="roundIdView">-</span> / Seq: <span id="seqView">0</span>
-            </div>
-          </div>
+          <input id="nameInput" maxlength="12" style="width:130px;" />
+          <select id="avatarKeySelect">
+            <option value="owl_01">OWL</option>
+            <option value="fox_02">FOX</option>
+            <option value="wolf_03">WOLF</option>
+            <option value="emb_gold">GOLD</option>
+          </select>
+          <span class="muted">Round <span id="roundIdView">-</span> #<span id="seqView">0</span></span>
         </div>
         <div class="row" style="justify-content:flex-end;">
-          <input id="roomInput" placeholder="ルームコード" style="width:140px;" />
-          <input id="roomKeyInput" type="password" placeholder="合言葉 (任意)" style="width:120px;" />
+          <input id="roomInput" placeholder="ルームコード" style="width:135px;" />
+          <input id="roomKeyInput" type="password" placeholder="合言葉" style="width:105px;" />
           <select id="modeSelect">
-            <option value="cpu">CPU戦（空き席AI）</option>
-            <option value="multi">対人卓（RTDB同期）</option>
+            <option value="cpu">CPU戦</option>
+            <option value="multi">対人卓</option>
           </select>
-          <input id="rtdbUrlInput" placeholder="https://xxx.firebaseio.com" style="width:190px;" />
-          <button id="connectRoomBtn" class="primary" type="button">卓同期</button>
-          <button id="copyInviteBtn" type="button">招待URLコピー</button>
+          <input id="rtdbUrlInput" placeholder="https://xxx.firebaseio.com" style="width:185px;" />
+          <button id="connectRoomBtn" class="primary" type="button">接続</button>
+          <button id="copyInviteBtn" type="button">招待コピー</button>
         </div>
       </div>
-    </section>
+
+      <div class="row admin-bar" style="margin-top:12px;">
+        <input id="adminPinInput" type="password" placeholder="運営PIN" style="width:115px;" />
+        <button id="adminUnlockBtn" type="button">運営解禁</button>
+        <div id="adminPanel" class="row" style="display:none; flex:1 1 auto;">
+          <input id="adminCmdInput" placeholder="give 5000 / hl_force k / rl_force 7" style="width:210px;" />
+          <button id="adminExecBtn" class="gold" type="button">実行</button>
+          <button type="button" data-admin-cmd="give 5000">財布+5000</button>
+          <button type="button" data-admin-cmd="table 2000">卓+2000</button>
+          <button type="button" data-admin-cmd="hl_force k">Hi-Lo次K</button>
+          <button type="button" data-admin-cmd="hl_force off">Hi-Lo解除</button>
+          <button type="button" data-admin-cmd="rl_force 7">RL次7</button>
+          <button type="button" data-admin-cmd="unlock_titles">全称号</button>
+          <button type="button" data-admin-cmd="next_round">次ラウンド</button>
+        </div>
+      </div>
+    </details>
 
     <!-- 1. BLACKJACK -->
     <section id="view-bj" class="view active">
-      <div class="floor">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0;">Blackjack（3:2 / Double Down）</h3>
-          <div class="row">
-            <input id="bjBet" type="number" min="10" step="10" value="100" style="width:100px;" />
+      <div class="floor" data-fx-anchor="bj">
+        <div class="floor-head">
+          <h3>Blackjack <span class="sub-rule">3:2 / Double</span></h3>
+          <div class="controls">
+            <input id="bjBet" type="number" min="10" step="10" value="100" />
             <button id="bjDealBtn" class="gold" type="button">配札</button>
             <button id="bjHitBtn" type="button" disabled>Hit</button>
             <button id="bjStandBtn" type="button" disabled>Stand</button>
             <button id="bjDoubleBtn" type="button" disabled>Double</button>
           </div>
         </div>
-        <div class="muted">Dealer (<span id="bjDealerScore">?</span>)</div>
+        <div class="zone-label">Dealer <span class="chip-tag" id="bjDealerScore">?</span></div>
         <div class="cards" id="bjDealerCards"></div>
-        <div class="muted" style="margin-top:10px;">You (<span id="bjPlayerScore">0</span>)</div>
+        <div class="zone-label">You <span class="chip-tag" id="bjPlayerScore">0</span></div>
         <div class="cards" id="bjPlayerCards"></div>
         <div class="log" id="bjLog"></div>
       </div>
@@ -86,25 +108,25 @@
 
     <!-- 2. ROULETTE -->
     <section id="view-roulette" class="view">
-      <div class="floor">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0;">Roulette（単番 36x / 赤黒・偶奇 2x）</h3>
-          <div class="row">
-            <input id="rlBet" type="number" min="10" step="10" value="100" style="width:100px;" />
+      <div class="floor" data-fx-anchor="roulette">
+        <div class="floor-head">
+          <h3>Roulette <span class="sub-rule">単番 36x / 赤黒・偶奇 2x</span></h3>
+          <div class="controls">
+            <input id="rlBet" type="number" min="10" step="10" value="100" />
             <select id="rlType">
-              <option value="red">RED (2x)</option>
-              <option value="black">BLACK (2x)</option>
-              <option value="even">EVEN (2x)</option>
-              <option value="odd">ODD (2x)</option>
-              <option value="straight">STRAIGHT 0-36 (36x)</option>
+              <option value="red">RED 2x</option>
+              <option value="black">BLACK 2x</option>
+              <option value="even">EVEN 2x</option>
+              <option value="odd">ODD 2x</option>
+              <option value="straight">STRAIGHT 36x</option>
             </select>
-            <input id="rlNumber" type="number" min="0" max="36" value="7" style="width:74px;" />
+            <input id="rlNumber" type="number" min="0" max="36" value="7" />
             <button id="rlSpinBtn" class="gold" type="button">SPIN</button>
           </div>
         </div>
-        <div class="row" style="justify-content:space-between;">
+        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
           <div class="wheel-readout" id="rlResult">--</div>
-          <div class="muted">空き席CPUも同卓ベット参加中</div>
+          <div class="muted">減速スピン同期 / 盤面タップで単番選択</div>
         </div>
         <div class="roulette-grid" id="rouletteGrid"></div>
         <div class="log" id="rlLog"></div>
@@ -113,27 +135,27 @@
 
     <!-- 3. TEXAS HOLD'EM -->
     <section id="view-holdem" class="view">
-      <div class="floor">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0;">Texas Hold'em（Heads-Up vs CPU / 対人）</h3>
-          <div class="row">
-            <span class="pill">Pot: <strong id="thPot">0</strong></span>
-            <span class="pill">Stage: <strong id="thStage">IDLE</strong></span>
-            <button id="thStartBtn" class="gold" type="button">ハンド開始 (Ante 50)</button>
-            <button id="thCheckCallBtn" type="button" disabled>Check / Call</button>
-            <button id="thBetBtn" type="button" disabled>Raise +100</button>
+      <div class="floor" data-fx-anchor="holdem">
+        <div class="floor-head">
+          <h3>Texas Hold'em <span class="sub-rule">Ante 50</span></h3>
+          <div class="controls">
+            <span class="pill">Pot <strong id="thPot">0</strong></span>
+            <span class="pill">Stage <strong id="thStage">IDLE</strong></span>
+            <button id="thStartBtn" class="gold" type="button">開始</button>
+            <button id="thCheckCallBtn" type="button" disabled>Check/Call</button>
+            <button id="thBetBtn" type="button" disabled>Raise+100</button>
             <button id="thFoldBtn" class="danger" type="button" disabled>Fold</button>
           </div>
         </div>
-        <div class="muted">Community Cards</div>
+        <div class="zone-label">Community Cards</div>
         <div class="cards" id="thBoardCards"></div>
-        <div class="grid-2" style="margin-top:10px;">
+        <div class="grid-2" style="margin-top:8px;">
           <div>
-            <div class="muted">CPU Seat (AI)</div>
+            <div class="zone-label">CPU Seat</div>
             <div class="cards" id="thCpuCards"></div>
           </div>
           <div>
-            <div class="muted">Your Hand</div>
+            <div class="zone-label">Your Hand</div>
             <div class="cards" id="thPlayerCards"></div>
           </div>
         </div>
@@ -143,11 +165,11 @@
 
     <!-- 4. HI-LO -->
     <section id="view-hilo" class="view">
-      <div class="floor">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
-          <h3 style="margin:0;">Hi-Lo（連続倍率チャレンジ）</h3>
-          <div class="row">
-            <input id="hlBet" type="number" min="10" step="10" value="100" style="width:100px;" />
+      <div class="floor" data-fx-anchor="hilo">
+        <div class="floor-head">
+          <h3>Hi-Lo <span class="sub-rule">1.35x 連鎖</span></h3>
+          <div class="controls">
+            <input id="hlBet" type="number" min="10" step="10" value="100" />
             <button id="hlStartBtn" class="gold" type="button">開始</button>
             <button id="hlHighBtn" type="button" disabled>HIGH</button>
             <button id="hlLowBtn" type="button" disabled>LOW</button>
@@ -155,8 +177,8 @@
           </div>
         </div>
         <div class="row" style="margin-bottom:8px;">
-          <span class="pill">Streak: <strong id="hlStreak">0</strong></span>
-          <span class="pill">Multiplier: <strong id="hlMult">1.00x</strong></span>
+          <span class="pill">Streak <strong id="hlStreak">0</strong></span>
+          <span class="pill">Mult <strong id="hlMult">1.00x</strong></span>
         </div>
         <div class="cards" id="hlCards"></div>
         <div class="log" id="hlLog"></div>
