@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARD GAME - ホーム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="home-screen">
+    <!-- 背景で浮遊するカード演出用 -->
+    <div class="floating-cards" id="floating-cards"></div>
+
+    <!-- 左上・右上のステータスバー -->
+    <header class="top-bar">
+      <div class="status-badge">💰 コイン: <span id="coin">1,000</span></div>
+      <button class="icon-btn" id="btn-settings">🔊 音: ON</button>
+    </header>
+
+    <!-- 中央のタイトルとメインボタン -->
+    <main class="center-area">
+      <h1 class="game-title">CARD ARENA</h1>
+      <p class="subtitle">運命の一枚を引け</p>
+
+      <div class="menu-buttons">
+        <button class="btn-primary" id="btn-play">▶ ゲームスタート</button>
+        <button class="btn-secondary" id="btn-deck">🃏 デッキ編成 / 図鑑</button>
+        <button class="btn-secondary" id="btn-rules">📖 ルール確認</button>
+      </div>
+    </main>
+
+    <!-- 下部のバージョン表記 -->
+    <footer class="bottom-bar">
+      <span>Ver 0.1</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

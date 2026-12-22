@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: #f8fafc;
+  background: radial-gradient(circle at center, #14532d 0%, #052e16 70%, #022c22 100%);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.home-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 20px;
+}
+
+/* 背景の浮遊カード層 */
+.floating-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: -140px;
+  width: 64px;
+  height: 92px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  animation: floatUp linear infinite;
+}
+
+.floating-card.red {
+  color: rgba(248, 113, 113, 0.35);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+/* 前面のUIは背景より上に表示 */
+.top-bar,
+.center-area,
+.bottom-bar {
+  position: relative;
+  z-index: 1;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-badge {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #fbbf24;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: bold;
+  color: #fde68a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.center-area {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-title {
+  font-size: 3.5rem;
+  letter-spacing: 0.15em;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 28px rgba(254, 240, 138, 0.35);
+  color: #fef08a;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 16px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 260px;
+}
+
+button {
+  position: relative;
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 14px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.02);
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #111827;
+  border: none;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+}
+
+/* スタートボタンにキラッと光が走る演出 */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shine 3.2s infinite;
+}
+
+@keyframes shine {
+  0%, 70% {
+    left: -100%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+.btn-secondary {
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.bottom-bar {
+  text-align: right;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
